@@ -1245,7 +1245,9 @@ for(const[id,k]of curseurs){const c=$(id);c.oninput=()=>{vol[k]=+c.value;majVol(
 const majVibre=()=>{for(const id of['vibr','ivibr'])$(id).textContent='Vibrations : '+(vibrations?'oui':'non')};majVibre();
 for(const id of['vibr','ivibr']){$(id).hidden=!(navigator.vibrate&&matchMedia('(pointer:coarse)').matches);$(id).onclick=()=>{vibrations=!vibrations;try{localStorage.setItem('ysane-vibre',vibrations?'1':'0')}catch(e){}majVibre();vibre(30)}}
 $('tourne').hidden=!matchMedia('(pointer:coarse)').matches;$('tournex').onclick=()=>{$('tourne').hidden=true};
-const racine=document.documentElement;$('plein').hidden=!racine.requestFullscreen;
+const racine=document.documentElement,mode=m=>matchMedia('(display-mode: '+m+')').matches;
+/* application installée, déjà en plein écran : le bouton ⛶ ne servirait qu'à afficher l'avis d'Android */
+$('plein').hidden=!racine.requestFullscreen||mode('fullscreen')||mode('standalone')&&innerHeight>=screen.height-2;
 $('plein').onclick=()=>{if(document.fullscreenElement){document.exitFullscreen().catch(()=>{});return}
  racine.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{$('plein').hidden=true})};
 $('reprendre').onclick=()=>pauser(false);
