@@ -1,0 +1,17 @@
+WAYNA : mettre le jeu sur un téléphone Android
+
+1. Mettre le dossier en ligne (il faut une adresse en https)
+   Le plus simple : Netlify Drop (app.netlify.com/drop) : décompressez le zip puis glissez le dossier « wayna-application » sur la page.
+   Autres choix : GitHub Pages, ou itch.io (jeu HTML).
+
+2. Installer sur le téléphone
+   Ouvrez l'adresse dans Chrome, menu ⋮, « Installer l'application » ou « Ajouter à l'écran d'accueil ».
+   Le jeu s'ouvre alors en plein écran, en paysage, et fonctionne sans connexion après la première ouverture.
+
+3. Plus tard, pour le Play Store
+   PWABuilder (pwabuilder.com) transforme l'adresse du jeu en paquet Android.
+   Il faut un compte développeur Google Play (payant). Un compte personnel récent doit faire tester
+   l'application par au moins 12 personnes pendant 14 jours d'affilée avant la publication.
+
+Avant toute diffusion publique ou vente : vérifiez que vous avez le droit d'utiliser
+les images intégrées au jeu (les musiques sont composées par le jeu lui-même).
